@@ -2,6 +2,7 @@ import {
   ArrowLeftRight,
   FolderTree,
   HandCoins,
+  Home,
   LayoutDashboard,
   ReceiptText,
   Settings,
@@ -77,5 +78,32 @@ export const navigationGroups: NavigationGroup[] = [
         enabled: false,
       },
     ],
+  },
+]
+
+export const bottomNavigation: NavigationItem[] = [
+  {
+    label: "Overview",
+    href: "/overview",
+    icon: Home,
+    enabled: true,
+  },
+  {
+    label: "Expenses",
+    href: "/expenses",
+    icon: ReceiptText,
+    enabled: true,
+  },
+  {
+    label: "Debts",
+    href: "/debts",
+    icon: HandCoins,
+    enabled: true,
+  },
+  {
+    label: "Settlements",
+    href: "/settlements",
+    icon: ArrowLeftRight,
+    enabled: true,
   },
 ]

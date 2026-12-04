@@ -46,9 +46,9 @@ export function ExpensesPage() {
 
   return (
     <>
-      <section className="flex flex-col gap-4 lg:gap-6">
+      <section className="flex flex-col gap-6">
         <header>
-          <h1 className="text-2xl font-semibold tracking-tight">
+          <h1 className="text-2xl leading-none font-semibold tracking-tight">
             Manage Expenses
           </h1>
         </header>

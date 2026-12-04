@@ -76,7 +76,7 @@ export function ExpenseListRow({ expense, hideDelete = false }: Props) {
       </TableCell>
 
       <TableCell className="text-right">
-        {money(expense.totalAmount, expense.currency)}
+        {money(expense.totalAmount, expense.currency, true)}
       </TableCell>
 
       <TableCell className="">
@@ -102,25 +102,16 @@ export function ExpenseListRow({ expense, hideDelete = false }: Props) {
       <TableCell>
         <div className="grid grid-cols-[5rem_1fr_1fr] gap-2">
           <AvatarGroup>
-            {expense.participants.map((member) => {
-              if (
-                expense.payers.find((payer) => payer.userId === member.userId)
-              )
-                return
-
-              return (
-                <Avatar key={member.id} size="sm">
-                  <AvatarImage
-                    src={
-                      member.user.imageUrl ? member.user.imageUrl : undefined
-                    }
-                  />
-                  <AvatarFallback>
-                    {extractInitials(member.user.name)}
-                  </AvatarFallback>
-                </Avatar>
-              )
-            })}
+            {expense.participants.map((member) => (
+              <Avatar key={member.id} size="sm">
+                <AvatarImage
+                  src={member.user.imageUrl ? member.user.imageUrl : undefined}
+                />
+                <AvatarFallback>
+                  {extractInitials(member.user.name)}
+                </AvatarFallback>
+              </Avatar>
+            ))}
           </AvatarGroup>
 
           <AvatarGroup>

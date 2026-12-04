@@ -36,7 +36,7 @@ export function CategoryCard({ category }: CategoryCardProps) {
   }
 
   return (
-    <Item variant="outline">
+    <Item variant="outline" className="group overflow-hidden">
       <ItemMedia className="shrink-0">
         <DynamicIcon
           icon={category.icon}
@@ -70,7 +70,9 @@ export function CategoryCard({ category }: CategoryCardProps) {
         </ItemTitle>
       </ItemContent>
 
-      <ItemActions>
+      <ItemActions
+        className={`${isMobile ? "translate-x-0" : "translate-x-[150%]"} transition duration-300 group-hover:translate-x-0`}
+      >
         <CategoryFormButton category={category}>
           <Button variant="outline" size="icon-sm">
             <Edit />

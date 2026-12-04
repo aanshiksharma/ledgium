@@ -8,10 +8,12 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
 import { DebtCard, DebtCardSkeleton, useDebts } from "@/features/debts"
 import { useAuth } from "@/features/auth"
+import { useIsMobile } from "@/hooks/use-mobile"
 
 export function DebtSummary() {
   const { user } = useAuth()
   const { balances, isLoading } = useDebts()
+  const isMobile = useIsMobile()
 
   if (isLoading)
     return (
@@ -36,8 +38,8 @@ export function DebtSummary() {
   }
 
   return (
-    <Tabs defaultValue="owe">
-      <TabsList>
+    <Tabs defaultValue="owe" className="gap-4">
+      <TabsList variant="line" className={isMobile ? "w-full" : "w-fit"}>
         <TabsTrigger value="owe">You owe</TabsTrigger>
         <TabsTrigger value="owed">You are owed</TabsTrigger>
       </TabsList>

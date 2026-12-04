@@ -16,7 +16,7 @@ export function AppShell({ children }: AppShellProps) {
       <SidebarInset>
         <AppHeader />
 
-        <main className="flex h-full flex-col gap-4 p-4 lg:gap-6 lg:p-6">
+        <main className="flex h-full flex-col gap-6 px-4 py-6 lg:px-6">
           {children}
         </main>
       </SidebarInset>

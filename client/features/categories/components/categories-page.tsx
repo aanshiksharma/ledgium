@@ -34,14 +34,13 @@ export function CategoriesPage() {
   }
 
   return (
-    <section className="space-y-6">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Categories</h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Manage the categories belonging to {currentHousehold.name}.
-          </p>
-        </div>
+    <>
+      <section className="flex items-center justify-between gap-6">
+        <header>
+          <h1 className="text-2xl font-semibold tracking-tight">
+            Manage Categories
+          </h1>
+        </header>
 
         <CategoryFormButton>
           {isMobile ? (
@@ -52,7 +51,7 @@ export function CategoriesPage() {
             <Button>Add Category</Button>
           )}
         </CategoryFormButton>
-      </div>
+      </section>
 
       {(error || actionError) && (
         <div className="flex items-center justify-between gap-4 rounded-xl border border-destructive/30 p-4 text-sm">
@@ -75,12 +74,12 @@ export function CategoriesPage() {
           </p>
         </div>
       ) : (
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-2 md:grid-cols-2 xl:grid-cols-3">
           {categories.map((category) => (
             <CategoryCard key={category.id} category={category} />
           ))}
         </div>
       )}
-    </section>
+    </>
   )
 }

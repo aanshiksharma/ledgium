@@ -48,10 +48,7 @@ export function DebtsOverview() {
         <CardTitle>Active Debts</CardTitle>
 
         <CardAction>
-          <Link
-            href="/debts-and-settlements"
-            className="text-xs hover:underline"
-          >
+          <Link href="/debts" className="text-xs hover:underline">
             See All
           </Link>
         </CardAction>

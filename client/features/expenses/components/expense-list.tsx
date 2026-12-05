@@ -1,10 +1,14 @@
-import { ExpenseDebt, useExpenses } from "@/features/expenses"
+import { useExpenses } from "@/features/expenses"
 
-import { ExpenseListRow, ExpenseListRowSkeleton } from "./expense-list-row"
+import { ExpenseListRow, ExpenseListRowSkeleton } from "@/features/expenses"
 import { Table, TableBody } from "@/components/ui/table"
+
+import { useIsMobile } from "@/hooks/use-mobile"
+import { ExpenseListCard } from "./expense-list-card"
 
 export function ExpenseList() {
   const { expenses, isLoading: expensesLoading, isSubmitting } = useExpenses()
+  const isMobile = useIsMobile()
 
   if (expensesLoading) {
     return (
@@ -28,15 +32,24 @@ export function ExpenseList() {
     )
   }
 
-  return (
-    <div className="grid overflow-hidden rounded-xl bg-muted/25">
-      <Table>
-        <TableBody>
-          {expenses.map((expense) => {
-            return <ExpenseListRow key={expense.id} expense={expense} />
-          })}
-        </TableBody>
-      </Table>
-    </div>
-  )
+  if (isMobile)
+    return (
+      <div className="grid gap-2">
+        {expenses.map((expense) => (
+          <ExpenseListCard key={expense.id} expense={expense} />
+        ))}
+      </div>
+    )
+  else
+    return (
+      <div className="grid overflow-hidden rounded-xl bg-muted/25">
+        <Table>
+          <TableBody>
+            {expenses.map((expense) => (
+              <ExpenseListRow key={expense.id} expense={expense} />
+            ))}
+          </TableBody>
+        </Table>
+      </div>
+    )
 }

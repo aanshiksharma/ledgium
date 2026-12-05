@@ -17,8 +17,12 @@ import {
   ExpenseListRowSkeleton,
 } from "@/features/expenses"
 
+import { useIsMobile } from "@/hooks/use-mobile"
+import { ExpenseListCard } from "@/features/expenses/components/expense-list-card"
+
 export function RecentExpenses() {
   const { isLoading: expensesLoading, expenses } = useExpenses()
+  const isMobile = useIsMobile()
 
   return (
     <section className="flex flex-col gap-4 lg:gap-6">
@@ -30,7 +34,9 @@ export function RecentExpenses() {
         </Link>
       </header>
 
-      <section className="grid overflow-hidden rounded-xl bg-muted/25">
+      <section
+        className={`grid overflow-hidden rounded-xl ${isMobile ? "" : "bg-muted/25"}`}
+      >
         {expensesLoading ? (
           <Table>
             <TableBody>
@@ -53,19 +59,33 @@ export function RecentExpenses() {
             </EmptyHeader>
           </Empty>
         ) : (
-          <Table>
-            <TableBody>
+          <>
+            <Table className={isMobile ? "hidden" : ""}>
+              <TableBody>
+                {expenses
+                  .filter((_, index) => index < 10)
+                  .map((expense) => (
+                    <ExpenseListRow
+                      key={expense.id}
+                      expense={expense}
+                      hideDelete
+                    />
+                  ))}
+              </TableBody>
+            </Table>
+
+            <div className={`grid gap-3 ${isMobile ? "" : "hidden"}`}>
               {expenses
                 .filter((_, index) => index < 10)
                 .map((expense) => (
-                  <ExpenseListRow
+                  <ExpenseListCard
                     key={expense.id}
                     expense={expense}
                     hideDelete
                   />
                 ))}
-            </TableBody>
-          </Table>
+            </div>
+          </>
         )}
       </section>
     </section>
